@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reimagine The Nightclubs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="p5-container" aria-hidden="true"></div>
+    <div class="haze" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="intro-overlay" data-state="visible">
+      <div class="disco-stage">
+        <div class="disco-stage__beams" aria-hidden="true">
+          <span class="beam beam--1"></span>
+          <span class="beam beam--2"></span>
+          <span class="beam beam--3"></span>
+          <span class="beam beam--4"></span>
+        </div>
+
+        <button class="disco-core" id="disco-core" type="button" aria-expanded="false">
+          <span class="disco-core__chain"></span>
+          <img src="./disco-ball.jpeg" alt="disco ball" class="disco-core__image" />
+          <span class="disco-core__label">CLICK THE DISCO</span>
+        </button>
+
+        <div class="disco-orbit" id="disco-orbit" aria-label="orbiting symbols">
+          <div class="orbit-links" aria-hidden="true">
+            <span class="orbit-link" data-link="1-3"></span>
+            <span class="orbit-link" data-link="1-4"></span>
+            <span class="orbit-link" data-link="1-5"></span>
+            <span class="orbit-link" data-link="2-6"></span>
+            <span class="orbit-link" data-link="2-7"></span>
+            <span class="orbit-link" data-link="2-8"></span>
+          </div>
+
+          <button class="orbit-node orbit-node--1 orbit-node--large" data-node="1" data-target-zone="theatre">1</button>
+          <button class="orbit-node orbit-node--2 orbit-node--large" data-node="2" data-target-zone="club">2</button>
+          <button class="orbit-node orbit-node--3" data-node="3" data-target-zone="party">3</button>
+          <button class="orbit-node orbit-node--4" data-node="4" data-target-zone="afterlife">4</button>
+          <button class="orbit-node orbit-node--5" data-node="5" data-target-zone="theatre">5</button>
+          <button class="orbit-node orbit-node--6" data-node="6" data-target-zone="party">6</button>
+          <button class="orbit-node orbit-node--7" data-node="7" data-target-zone="club">7</button>
+          <button class="orbit-node orbit-node--8" data-node="8" data-target-zone="afterlife">8</button>
+        </div>
+
+        <div class="disco-copy">
+          <h2 class="intro-overlay__title">Reimagine The Nightclubs</h2>
+          <p class="intro-overlay__text">
+            当夜晚不再只是逃离，我们还能如何重新相遇？
+          </p>
+          <button class="intro-start intro-start--map" type="button">Enter the map</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle sound">
+      <span class="sound-toggle__icon sound-toggle__icon--off" aria-hidden="true">♪</span>
+      <span class="sound-toggle__icon sound-toggle__icon--on" aria-hidden="true">♫</span>
+    </button>
+
+    <button class="home-logo-button" id="home-logo-button" type="button" aria-label="Back to first page">
+      <img src="./reimagine-nightclub-logo-gold.png" alt="Reimagine Nightclub logo" class="home-logo-button__image" />
+    </button>
+
+    <header class="topbar">
+      <div class="topbar__title">
+        <p class="eyebrow">Interactive Research Atlas</p>
+        <h1>Reimagine The Nightclubs</h1>
+      </div>
+    </header>
+
+    <main class="map-viewport" id="map-viewport">
+      <div class="map-world" id="map-world">
+        <section class="zone zone--hero" data-zone="entrance" style="left: 420px; top: 260px; width: 620px;">
+          <div class="zone__inner zone__inner--hero">
+            <p class="eyebrow">Prologue</p>
+            <h2 class="zone__title">重新想象夜店</h2>
+            <p class="zone__lede">夜晚从不是自然发生的。</p>
+            <div class="zone__text zone__text--prologue">
+              <p>它被灯光照亮，被音乐推动，被身体占据，也被空间、服装、镜面、节奏与人群持续设计。本展从包豪斯戏剧与包豪斯派对出发，追踪一种延续至今的现代机制：身体如何从“角色”转化为空间中的构成单位，共同体如何被事件与节庆组织，感知又如何在夜店这一装置中被重新编排。</p>
+              <p>于是，舞台、派对与俱乐部不再是彼此分离的文化场景，而成为同一条历史中的不同节点。通过档案、影像、摄影、文献与互动界面，本展邀请观众进入一张被黑夜照亮的地图，去观看那些塑造欲望、氛围与集体经验的设计如何发生，并思考我们今天仍如何生活在这些机制的余波之中。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="zone zone--theatre" data-zone="theatre" style="left: 1180px; top: 140px; width: 760px;">
+          <div class="zone__inner">
+            <p class="eyebrow">展区一</p>
+            <h2 class="zone__title">灯亮之前</h2>
+            <p class="zone__text">
+              有人决定了光从哪个角度落下。
+            </p>
+            <div class="zone__text zone__text--section">
+              <p>在包豪斯，舞台不是故事发生的地方，而是感知被重新校准的装置。他们拆掉了布景，拆掉了台词，拆掉了一切借来的意义，只留下最基本的问题：当一个身体站在空间里，光从某个方向来，音乐从某个频率响起，在这一切发生之前，有什么已经被决定了？</p>
+              <p>Schlemmer 把演员装进几何形状，让人变成空间的构成单位；Hirschfeld-Mack 把彩色光束穿过金属模板，让色彩本身开始跳舞；Moholy-Nagy 造了一台机器，让光自己演出，不需要任何身体在场。他们走的是三条不同的路，但都在追问同一件事：感知是可以被设计的，那么，谁有权利来设计它？</p>
+              <p>这些问题从魏玛出发，穿过一百年，进入了今天每一个被精心校准过灯光的空间，每一场你以为是自然而然发生的情绪。灯亮之前，早有人在那里等候。</p>
+            </div>
+            <button class="zone__enter-button" type="button" data-open-panel="theatre-panel">进入展区 1</button>
+          </div>
+        </section>
+
+        <section class="zone zone--party" data-zone="party" style="left: 220px; top: 1020px; width: 720px;">
+          <div class="zone__inner">
+            <p class="eyebrow">展区二</p>
+            <h2 class="zone__title">今夜我们都是作品</h2>
+            <p class="zone__text">
+              包豪斯最好的作品，从来不挂在墙上。
+            </p>
+            <div class="zone__text zone__text--section">
+              <p>它们发生在夜里，持续几个小时，然后消失，只留下隔天还没散去的气味，和某张皱巴巴的邀请函。但那些夜晚是认真被设计过的，用版式、用颜色、用服装的材质、用空间的密度，用音乐在人群里传播的方式。他们相信，一个好的派对和一把好的椅子遵循同样的逻辑：让人待在里面，忘记时间，感到恰好。</p>
+              <p>金属派对的夜晚，所有人穿着银色和铝箔走进餐厅，把一个吃饭的地方变成了另一个宇宙。乐队演奏，Schlemmer 扮成小丑，有人哭，有人跳舞，汗水和笑声交融在一起。这不是工作之余的放松，这本身就是工作，一场关于如何把陌生人聚成同一件事的实验，一次关于共同体能否被设计出来的严肃提问，用派对的形式提出。</p>
+              <p>今夜，你也是展品之一。</p>
+            </div>
+            <button class="zone__enter-button" type="button" data-open-panel="party-panel">进入展区 2</button>
+          </div>
+        </section>
+
+        <section class="zone zone--club" data-zone="club" style="left: 1120px; top: 780px; width: 820px;">
+          <div class="zone__inner">
+            <p class="eyebrow">展区三</p>
+            <h2 class="zone__title">黑暗里的另一种清醒</h2>
+            <p class="zone__text">
+              舞池是这个世纪最诚实的地方之一。
+            </p>
+            <div class="zone__text zone__text--section">
+              <p>在那里，身体不撒谎。人群的密度、灯光的频率、低音在胸腔里的震动，这一切共同制造了一种白天无法合法拥有的状态：短暂的消失，短暂的同步，短暂的感觉自己属于某个比自己更大的东西。那些凌晨四点还没散去的人，究竟在等待什么？也许他们自己也说不清楚，但他们留下来了。</p>
+              <p>从 Motley 笔下 1940 年代芝加哥夜晚的密度与热度，到 Nan Goldin 在凌晨拍下的那些疲惫而亲密的面孔；从 Moriyama 在新宿街头捕捉的颗粒与模糊，到 Petersen 在汉堡酒吧里靠得如此之近，你几乎能闻到烟雾与酒气。这些影像记录的不只是一个地方，而是一种特殊的人类时刻：当黑暗给了你足够的匿名，你才敢成为真实的自己。</p>
+              <p>夜店从来不只是娱乐场所。它是欲望的容器，是身份的实验室，是某种社会契约的临时悬置，是一台被精心设计却假装漫不经心的感知机器。黑暗里有另一种清醒。它不是遗忘，而是以另一种方式，更用力地记住。</p>
+            </div>
+            <button class="zone__enter-button" type="button" data-open-panel="club-panel">进入展区 3</button>
+          </div>
+        </section>
+
+        <section class="zone zone--after" data-zone="afterlife" style="left: 1960px; top: 1180px; width: 760px;">
+          <div class="zone__inner">
+            <p class="eyebrow">展区四</p>
+            <h2 class="zone__title">散场从未真正发生</h2>
+            <p class="zone__text">
+              我们还没从那场派对里出来。
+            </p>
+            <div class="zone__text zone__text--section">
+              <p>包豪斯关闭了，Studio 54 被税务局查封了，那些俱乐部一间一间地关掉，变成了停车场、公寓或精品酒店。但那套逻辑没有消失，它只是换了容器继续流动，进入了时装秀的后台，进入了概念店的选品逻辑，进入了每一个声称自己在制造沉浸式体验的空间，进入了你手机屏幕上那些被精心打光的短视频。</p>
+              <p>身体被设计，共同体被事件组织，感知被空间编排，这些机制从魏玛的金属派对出发，穿过纽约的地下俱乐部，穿过伦敦的秀场和汉堡的红灯区，最终抵达今天。Oiticica 把斗篷披在里约街头的桑巴舞者身上，让身体本身成为作品；夜店的设计逻辑悄悄渗进了品牌的门店空间；ballroom 文化的姿态语言出现在每一季的时装周上。</p>
+              <p>散场从未真正发生。那道光只是移动了位置，照向了别处，照向了你现在所在的地方。</p>
+            </div>
+            <button class="zone__enter-button" type="button" data-open-panel="afterlife-panel">进入展区 4</button>
+          </div>
+        </section>
+
+        <div class="connector connector--1"></div>
+        <div class="connector connector--2"></div>
+        <div class="connector connector--3"></div>
+        <div class="connector connector--4"></div>
+      </div>
+    </main>
+
+    <nav class="mini-map" id="mini-map" aria-label="Map navigation">
+      <button class="mini-node mini-node--entrance" data-target-zone="entrance">入口</button>
+      <button class="mini-node mini-node--theatre" data-target-zone="theatre">戏剧</button>
+      <button class="mini-node mini-node--party" data-target-zone="party">派对</button>
+      <button class="mini-node mini-node--club" data-target-zone="club">夜店</button>
+      <button class="mini-node mini-node--afterlife" data-target-zone="afterlife">余波</button>
+      <div class="mini-map__camera" id="mini-map-camera"></div>
+    </nav>
+
+    <div class="drag-hint">Click + Drag across the map</div>
+
+    <aside class="detail-panel" id="theatre-panel" aria-hidden="true">
+      <button class="detail-panel__close" type="button" data-close-panel>&times;</button>
+      <div class="detail-panel__header">
+        <p class="eyebrow">展区 1｜包豪斯戏剧</p>
+        <h2 class="detail-panel__title">现代主义首先在舞台上重新设计身体</h2>
+        <p class="detail-panel__text">
+          这里的核心论点是：包豪斯戏剧把人从“角色”转向“空间中的构成单位”，而我们重新想象的夜店也在做同一件事。
+        </p>
+      </div>
+
+      <div class="artwork-layout">
+        <div class="artwork-list">
+          <button class="artwork-strip is-active" data-artwork="triadic">
+            <span class="artwork-strip__index">01</span>
+            <span class="artwork-strip__body">
+              <strong>Triadic Ballet</strong>
+              <em>Oskar Schlemmer</em>
+            </span>
+          </button>
+          <button class="artwork-strip" data-artwork="lichtspiel">
+            <span class="artwork-strip__index">02</span>
+            <span class="artwork-strip__body">
+              <strong>Lichtspiel schwarz–weiß–grau</strong>
+              <em>László Moholy-Nagy</em>
+            </span>
+          </button>
+          <button class="artwork-strip" data-artwork="farbenlichtspiele">
+            <span class="artwork-strip__index">03</span>
+            <span class="artwork-strip__body">
+              <strong>Farbenlichtspiele</strong>
+              <em>Ludwig Hirschfeld-Mack</em>
+            </span>
+          </button>
+          <button class="artwork-strip" data-artwork="theater-book">
+            <span class="artwork-strip__index">04</span>
+            <span class="artwork-strip__body">
+              <strong>The Theater of the Bauhaus</strong>
+              <em>Publication</em>
+            </span>
+          </button>
+          <button class="artwork-strip" data-artwork="total-theater">
+            <span class="artwork-strip__index">05</span>
+            <span class="artwork-strip__body">
+              <strong>Total Theater</strong>
+              <em>Walter Gropius</em>
+            </span>
+          </button>
+        </div>
+
+        <div class="artwork-detail">
+          <article class="artwork-card is-active" data-artwork-card="triadic">
+            <p class="eyebrow">展品 1</p>
+            <h3>Oskar Schlemmer, Triadic Ballet</h3>
+            <div class="artwork-media">
+              <div class="artwork-video-embed">
+                <iframe
+                  src="https://www.youtube.com/embed/mHQmnumnNgo"
+                  title="Triadic Ballet"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+            <div class="artwork-gallery artwork-gallery--triadic">
+              <figure class="artwork-gallery__item artwork-gallery__item--wide">
+                <img src="./triadic-scene-3.webp" alt="《三元芭蕾》第三幕第三序列剧照" />
+                <figcaption>1 《三元芭蕾》第三幕第三序列剧照。</figcaption>
+              </figure>
+              <figure class="artwork-gallery__item artwork-gallery__item--large">
+                <img src="./triadic-yellow-sequence.webp" alt="《三元芭蕾舞剧》第二幕黄色序列中的两个人形设计草图，约 1919 年" />
+                <figcaption>2 《三元芭蕾舞剧》第二幕黄色序列中的两个人形设计草图，约 1919 年。</figcaption>
+              </figure>
+              <figure class="artwork-gallery__item">
+                <img src="./triadic-black-model-1.webp" alt="《三元芭蕾舞》中的模特，黑色序列，1920-22年" />
+                <figcaption>3 《三元芭蕾舞》中的模特，黑色序列，1920-22年。</figcaption>
+              </figure>
+              <figure class="artwork-gallery__item">
+                <img src="./triadic-black-model-2.webp" alt="《三元芭蕾舞》中的模特，黑色序列，1920-22年" />
+                <figcaption>4 《三元芭蕾舞》中的模特，黑色序列，1920-22年。</figcaption>
+              </figure>
+            </div>
+            <p>
+              包豪斯戏剧中最核心的作品之一。它证明身体不是在“演角色”，而是在被几何服装、舞台和空间法则重新塑形。
+            </p>
+            <div class="resource-list">
+              <p><strong>视频资源：</strong><a href="https://www.google.com.hk/search?newwindow=1&sca_esv=2a9cf1d07f23bfb1&udm=7&fbs=ADc_l-Z6XGGbkKmpylZqg2J7ZOuVNvV7jKtLqzLZ63dd2zPtrsojpaijeJRLrp4clUvcwVKNu3rFKn9HrtsZobwKMZoTjEjgIcooz5FwDW7ak7DYS75-N_l1m55YlKhB8Mm3WceMN6rEt7L-_mM10NDtjtv_qOoyKT2wmp8Pjhr5toQeN9wu1d4&q=Triadic+Ballet&sa=X&ved=2ahUKEwjanPnw6P6UAxUwJUQIHX2gH9UQtKgLegQIFBAB&biw=745&bih=773&dpr=2#fpstate=ive&vld=cid:daa09256,vid:mHQmnumnNgo,st:0" target="_blank" rel="noreferrer">Triadic Ballet video search result</a></p>
+              <p><strong>来自 MoMA 馆藏资料：</strong><a href="https://www.moma.org/collection/works/33327" target="_blank" rel="noreferrer">Study for The Triadic Ballet</a></p>
+              <p><strong>来自 Bauhaus 出版物：</strong><a href="https://www.bauhaus.de/en/research/publications/bauhausbuecher-4-oskar-schlemmerthe-theater-of-the-bauhaus/" target="_blank" rel="noreferrer">The Theater of the Bauhaus</a></p>
+              <p><strong>来自 Getty 补充资料：</strong><a href="https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/new_artist/body_spirit/life_drawing/" target="_blank" rel="noreferrer">Life Drawing / Body-Spirit</a></p>
+            </div>
+          </article>
+
+          <article class="artwork-card" data-artwork-card="lichtspiel">
+            <p class="eyebrow">展品 2</p>
+            <h3>László Moholy-Nagy — Lichtspiel schwarz–weiß–grau</h3>
+            <div class="artwork-media">
+              <div class="artwork-video-embed">
+                <iframe
+                  src="https://www.youtube.com/embed/YBdOPqbIn8E"
+                  title="Lichtspiel schwarz–weiß–grau"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+            <p>
+              这里讨论的已经不只是身体，而是“光本身作为舞台”。它把机械、光影和运动组织成一种自主的视觉装置。
+            </p>
+            <div class="resource-list">
+              <p><strong>视频资源：</strong><a href="https://www.youtube.com/watch?v=YBdOPqbIn8E&list=RDYBdOPqbIn8E&start_radio=1" target="_blank" rel="noreferrer">Lichtspiel schwarz–weiß–grau</a></p>
+              <p><strong>来自 Bauhaus Imaginista 补充资料：</strong><a href="https://www.bauhaus-imaginista.org/articles/4250/vision-in-motion-information-landscapes" target="_blank" rel="noreferrer">Vision in Motion / Information Landscapes</a></p>
+            </div>
+          </article>
+
+          <article class="artwork-card" data-artwork-card="farbenlichtspiele">
+            <p class="eyebrow">展品 3</p>
+            <h3>Ludwig Hirschfeld-Mack — Farbenlichtspiele</h3>
+            <div class="artwork-gallery artwork-gallery--farbenlichtspiele">
+              <figure class="artwork-gallery__item artwork-gallery__item--large">
+                <img src="./farbenlichtspiele-01.webp" alt="《色彩光影游戏》（Farbenlichtspiele）" />
+                <figcaption>1 路德维希·赫希菲尔德-马克（Ludwig Hirschfeld-Mack，1893年生于德国法兰克福，1965年生），《色彩光影游戏》（Farbenlichtspiele），1923年创作，2019年由迈克尔·坎迪（Michael Candy，1990年生于南非德班）重新创作，材质为木材、不锈钢、铝、数字元件和灯光。摄影：克里斯蒂安·卡普罗（Christian Capurro）。由悉尼大学委托创作，并由佩内洛普·塞德勒（Penelope Seidler）慷慨赞助，2019年作品，图片由悉尼大学提供。图片由墨尔本巴克斯顿当代艺术馆（Buxton Contemporary）提供。</figcaption>
+              </figure>
+              <figure class="artwork-gallery__item artwork-gallery__item--wide">
+                <img src="./farbenlichtspiele-02-projector.jpg" alt="彩色光投影装置" />
+                <figcaption>2 路德维希·赫希菲尔德-马克 (Ludwig Hirschfeld-Mack) 的彩色光投影装置，1923 年，黑白照片。由墨尔本大学档案馆和克里斯·贝尔 (Chris Bell) 提供。</figcaption>
+              </figure>
+              <figure class="artwork-gallery__item artwork-gallery__item--wide">
+                <img src="./farbenlichtspiele-03-machine.jpg" alt="自动光机器" />
+                <figcaption>3 路德维希·赫希菲尔德-马克（Ludwig Hirschfeld-Mack）的自动光机器，约1923年，黑白照片。图片由墨尔本大学档案馆和克里斯·贝尔（Chris Bell）提供。</figcaption>
+              </figure>
+              <figure class="artwork-gallery__item">
+                <img src="./farbenlichtspiele-04-sketch.jpg" alt="《克雷夫施皮尔》草图" />
+                <figcaption>4 路德维希·赫希菲尔德-马克（Ludwig Hirschfeld-Mack，1893年德国法兰克福 – 1965年），《克雷夫施皮尔》1964年6月4日3日，数字复制品。由墨尔本大学档案馆和克里斯·贝尔提供。</figcaption>
+              </figure>
+              <figure class="artwork-gallery__item artwork-gallery__item--large">
+                <img src="./farbenlichtspiele-05-color-wheel.jpg" alt="《色彩强度研究》色轮" />
+                <figcaption>5 路德维希·赫希菲尔德-马克，《色彩强度研究》，12部分色轮，包含120种颜色，约1923年。柏林包豪斯档案馆 © Kaj Delugan，维也纳。</figcaption>
+              </figure>
+              <figure class="artwork-gallery__item">
+                <img src="./farbenlichtspiele-06-optical-mixer.jpg" alt="光学混色器" />
+                <figcaption>6 路德维希·赫希菲尔德-马克，“光学混色器”，带有六个小圆盘盖和四个大圆盘盖的旋转陀螺，1924年。柏林包豪斯档案馆，照片：Markus Hawlik © Kaj Delugan，维也纳。</figcaption>
+              </figure>
+            </div>
+            <p>
+              这是最接近“光即舞台”的案例之一。它说明包豪斯戏剧并不总是以人体为中心，光和色本身也能成为表演主体。
+            </p>
+            <div class="resource-list">
+              <p><strong>来自墨尔本大学档案资料：</strong><a href="https://blogs.unimelb.edu.au/librarycollections/2019/09/30/ludwig-hirschfeld-mack-and-the-bauhaus/" target="_blank" rel="noreferrer">Ludwig Hirschfeld-Mack and the Bauhaus</a></p>
+              <p><strong>生平与机构索引：</strong><a href="https://en.wikipedia.org/wiki/Ludwig_Hirschfeld_Mack" target="_blank" rel="noreferrer">Ludwig Hirschfeld Mack</a></p>
+              <p><strong>来自 Museum of Brisbane 复原资料：</strong><a href="https://www.museumofbrisbane.com.au/mob-sunday-stories/hirschfeld-macks-light-colour-plays/" target="_blank" rel="noreferrer">Hirschfeld-Mack’s Light Colour Plays</a></p>
+            </div>
+          </article>
+
+          <article class="artwork-card" data-artwork-card="theater-book">
+            <p class="eyebrow">展品 4</p>
+            <h3>The Theater of the Bauhaus</h3>
+            <div class="artwork-media">
+              <a class="artwork-media__link" href="https://monoskop.org/images/a/a7/Gropius_Walter_ed_The_Theater_of_the_Bauhaus.pdf" target="_blank" rel="noreferrer">
+                <div class="artwork-media__poster artwork-media__poster--document">
+                  <span class="artwork-media__badge">PDF</span>
+                </div>
+              </a>
+            </div>
+            <p>
+              这件更像“文献型展品”，但它是整个展区理论支点之一。它把舞台、身体、光、空间和机械的关系明确写了下来。
+            </p>
+            <div class="resource-list">
+              <p><strong>来自 Bauhaus publication page：</strong><a href="https://www.bauhaus.de/en/research/publications/bauhausbuecher-4-oskar-schlemmerthe-theater-of-the-bauhaus/" target="_blank" rel="noreferrer">The Theater of the Bauhaus</a></p>
+              <p><strong>可读文本 PDF：</strong><a href="https://monoskop.org/images/a/a7/Gropius_Walter_ed_The_Theater_of_the_Bauhaus.pdf" target="_blank" rel="noreferrer">Monoskop PDF</a></p>
+            </div>
+          </article>
+
+          <article class="artwork-card" data-artwork-card="total-theater">
+            <p class="eyebrow">展品 5</p>
+            <h3>Walter Gropius, Total Theater</h3>
+            <div class="artwork-media">
+              <a class="artwork-media__link" href="https://www.aaa.si.edu/collections/total-theater-model-project-designed-architect-walter-gropius-erwin-piscator-berlin-germany-1927-21873" target="_blank" rel="noreferrer">
+                <div class="artwork-media__poster artwork-media__poster--document">
+                  <span class="artwork-media__badge">Archive</span>
+                </div>
+              </a>
+            </div>
+            <p>
+              它把“舞台是机器 / 装置”的逻辑推进到建筑尺度，是包豪斯戏剧通向当代沉浸式空间的关键桥梁。
+            </p>
+            <div class="resource-list">
+              <p><strong>来自 Smithsonian / Archives of American Art：</strong><a href="https://www.aaa.si.edu/collections/total-theater-model-project-designed-architect-walter-gropius-erwin-piscator-berlin-germany-1927-21873" target="_blank" rel="noreferrer">Total Theater model project</a></p>
+              <p><strong>补充理论资料：</strong><a href="https://monoskop.org/images/a/a7/Gropius_Walter_ed_The_Theater_of_the_Bauhaus.pdf" target="_blank" rel="noreferrer">The Theater of the Bauhaus PDF</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="detail-panel" id="party-panel" aria-hidden="true">
+      <button class="detail-panel__close" type="button" data-close-panel>&times;</button>
+      <div class="detail-panel__header">
+        <p class="eyebrow">展区 2｜包豪斯派对</p>
+        <h2 class="detail-panel__title">派对不是娱乐边角料，而是把共同体设计出来</h2>
+        <p class="detail-panel__text">
+          这一展区关心的是：邀请函、服装、节庆、摄影和协作如何把学校从一个教学机构转化成一场被设计的共同生活实验。
+        </p>
+      </div>
+
+      <div class="artwork-layout">
+        <div class="artwork-list">
+          <button class="artwork-strip artwork-strip--party is-active" data-artwork="lantern-party">
+            <span class="artwork-strip__index">01</span>
+            <span class="artwork-strip__body">
+              <strong>Lantern Party postcard</strong>
+              <em>Paul Klee / Bauhaus</em>
+            </span>
+          </button>
+          <button class="artwork-strip artwork-strip--party" data-artwork="beard-nose-heart">
+            <span class="artwork-strip__index">02</span>
+            <span class="artwork-strip__body">
+              <strong>Beard-Nose-Heart Party invitation</strong>
+              <em>Herbert Bayer / Bauhaus</em>
+            </span>
+          </button>
+          <button class="artwork-strip artwork-strip--party" data-artwork="white-party">
+            <span class="artwork-strip__index">03</span>
+            <span class="artwork-strip__body">
+              <strong>White Party</strong>
+              <em>Archival photographs</em>
+            </span>
+          </button>
+          <button class="artwork-strip artwork-strip--party" data-artwork="metallic-party">
+            <span class="artwork-strip__index">04</span>
+            <span class="artwork-strip__body">
+              <strong>Metallic Party / Metallic fashion</strong>
+              <em>Bauhaus materials</em>
+            </span>
+          </button>
+          <button class="artwork-strip artwork-strip--party" data-artwork="bauhaus-week">
+            <span class="artwork-strip__index">05</span>
+            <span class="artwork-strip__body">
+              <strong>Bauhaus Week / party culture documents</strong>
+              <em>Archival documents</em>
+            </span>
+          </button>
+        </div>
+
+        <div class="artwork-detail">
+          <article class="artwork-card artwork-card--party is-active" data-artwork-card="lantern-party">
+            <p class="eyebrow">展品 1</p>
+            <h3>Lantern Party postcard</h3>
+            <div class="artwork-media">
+              <a class="artwork-media__link" href="https://www.moma.org/collection/works/67194" target="_blank" rel="noreferrer">
+                <figure class="artwork-image-figure">
+                  <img src="./lantern-party-postcard.png" alt="Paul Klee. Postcard for Bauhaus Lantern Party 1922. 1922" />
+                  <figcaption>Paul Klee. Postcard for Bauhaus Lantern Party 1922. 1922</figcaption>
+                </figure>
+              </a>
+            </div>
+            <p>
+              这件作品能说明包豪斯派对并不是课外花絮，而是平面设计、共同生活与节庆感被整合进学校机制的一部分。
+            </p>
+            <div class="resource-list">
+              <p><strong>来自 MoMA 馆藏资料：</strong><a href="https://www.moma.org/collection/works/67194" target="_blank" rel="noreferrer">Postcard for Bauhaus Lantern Party</a></p>
+              <p><strong>来自 Getty 补充资料：</strong><a href="https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/new_artist/history/masters_apprentices/" target="_blank" rel="noreferrer">Masters and Apprentices</a></p>
+            </div>
+          </article>
+
+          <article class="artwork-card artwork-card--party" data-artwork-card="beard-nose-heart">
+            <p class="eyebrow">展品 2</p>
+            <h3>Beard-Nose-Heart Party invitation</h3>
+            <div class="artwork-media">
+              <a class="artwork-media__link" href="https://www.moma.org/collection/works/7566" target="_blank" rel="noreferrer">
+                <div class="artwork-media__poster artwork-media__poster--document">
+                  <span class="artwork-media__badge">Invitation</span>
+                </div>
+              </a>
+            </div>
+            <p>
+              这件邀请函把派对直接转化为视觉系统与身份扮演机制，是“派对也是设计实验”的关键证据。
+            </p>
+            <div class="resource-list">
+              <p><strong>来自 MoMA 馆藏资料：</strong><a href="https://www.moma.org/collection/works/7566" target="_blank" rel="noreferrer">Einladung zum Bart Nasen Herzens Fest</a></p>
+              <p><strong>来自 Harvard Art Museums 物件页：</strong><a href="https://harvardartmuseums.org/collections/object/225403" target="_blank" rel="noreferrer">Invitation: Beard, Nose, Heart Party</a></p>
+            </div>
+          </article>
+
+          <article class="artwork-card artwork-card--party" data-artwork-card="white-party">
+            <p class="eyebrow">展品 3</p>
+            <h3>White Party</h3>
+            <div class="artwork-media">
+              <a class="artwork-media__link" href="https://www.getty.edu/art/collection/object/106Q9S" target="_blank" rel="noreferrer">
+                <div class="artwork-media__poster artwork-media__poster--document">
+                  <span class="artwork-media__badge">Archive</span>
+                </div>
+              </a>
+            </div>
+            <p>
+              White Party 能让观众看到“共同体如何被视觉化”：统一色调、服装、空间与摄影一起塑造出事件感。
+            </p>
+            <div class="resource-list">
+              <p><strong>来自 Getty 档案摄影页：</strong><a href="https://www.getty.edu/art/collection/object/106Q9S" target="_blank" rel="noreferrer">The White Party, Bauhaus, Dessau</a></p>
+              <p><strong>来自 Bauhaus 补充资料：</strong><a href="https://www.bauhaus.de/en/discover/article/work-fun-and-community/" target="_blank" rel="noreferrer">Work, Fun and Community</a></p>
+            </div>
+          </article>
+
+          <article class="artwork-card artwork-card--party" data-artwork-card="metallic-party">
+            <p class="eyebrow">展品 4</p>
+            <h3>Metallic Party / Metallic fashion</h3>
+            <div class="artwork-media">
+              <a class="artwork-media__link" href="https://www.bauhaus.de/en/discover/article/bauhaus-worksheet-7-metallic-fashion/" target="_blank" rel="noreferrer">
+                <div class="artwork-media__poster artwork-media__poster--document">
+                  <span class="artwork-media__badge">Worksheet</span>
+                </div>
+              </a>
+            </div>
+            <p>
+              在这一案例里，材料实验直接穿到身上。金属、反光和服装把工坊语言延展到了派对身体本身。
+            </p>
+            <div class="resource-list">
+              <p><strong>来自 Bauhaus 机构资料：</strong><a href="https://www.bauhaus.de/en/discover/article/bauhaus-worksheet-7-metallic-fashion/" target="_blank" rel="noreferrer">Bauhaus worksheet: Metallic fashion</a></p>
+              <p><strong>来自 Bauhaus podcast 补充资料：</strong><a href="https://www.bauhaus.de/en/discover/podcasts/faith-in-the-thrill-bauhaus-parties/" target="_blank" rel="noreferrer">Bauhaus Parties</a></p>
+            </div>
+          </article>
+
+          <article class="artwork-card artwork-card--party" data-artwork-card="bauhaus-week">
+            <p class="eyebrow">展品 5</p>
+            <h3>Bauhaus Week / party culture documents</h3>
+            <div class="artwork-media">
+              <a class="artwork-media__link" href="https://www.bauhaus.de/en/discover/article/14-years-of-bauhaus/" target="_blank" rel="noreferrer">
+                <div class="artwork-media__poster artwork-media__poster--document">
+                  <span class="artwork-media__badge">Documents</span>
+                </div>
+              </a>
+            </div>
+            <p>
+              这一组文献材料把派对文化放回包豪斯总体生活中，说明节庆不是边角，而是学校时间结构和共同体想象的一部分。
+            </p>
+            <div class="resource-list">
+              <p><strong>来自 Bauhaus Chronology：</strong><a href="https://www.bauhaus.de/en/discover/article/14-years-of-bauhaus/" target="_blank" rel="noreferrer">14 Years of Bauhaus</a></p>
+              <p><strong>来自 Work, Fun and Community：</strong><a href="https://www.bauhaus.de/en/discover/article/work-fun-and-community/" target="_blank" rel="noreferrer">Work, Fun and Community</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="detail-panel" id="club-panel" aria-hidden="true">
+      <button class="detail-panel__close" type="button" data-close-panel>&times;</button>
+      <div class="detail-panel__header">
+        <p class="eyebrow">展区 3｜夜店美学</p>
+        <h2 class="detail-panel__title">夜店中的美不是单一视觉，而是被分层制造出来的</h2>
+        <p class="detail-panel__text">
+          进入这个展区后，请先选择一个小区域：群体的美、暧昧的美或表演化的美。点开小区域后，再继续浏览对应的展品标签。
+        </p>
+      </div>
+
+      <div class="subzone-layout">
+        <div class="subzone-list">
+          <button class="subzone-card is-active" data-subzone="artificial">
+            <span class="eyebrow">Subzone 01</span>
+            <strong>人工的美</strong>
+            <em>灯光、镜面、金属、妆容和造型把人和物一起变成发光表面。</em>
+          </button>
+          <button class="subzone-card" data-subzone="collective">
+            <span class="eyebrow">Subzone 02</span>
+            <strong>群体的美</strong>
+            <em>身体在节拍、汗水、拥挤与同步动作中形成集体性的审美经验。</em>
+          </button>
+          <button class="subzone-card" data-subzone="ambiguous">
+            <span class="eyebrow">Subzone 03</span>
+            <strong>暧昧的美</strong>
+            <em>黑暗、模糊、匿名、欲望与凌晨感共同构成夜店的暧昧氛围。</em>
+          </button>
+          <button class="subzone-card" data-subzone="performative">
+            <span class="eyebrow">Subzone 04</span>
+            <strong>表演化的美</strong>
+            <em>夜店也是一个展示身体、扮演身份与重塑性别形象的舞台。</em>
+          </button>
+        </div>
+
+        <div class="subzone-content">
+          <section class="subzone-panel is-active" data-subzone-panel="artificial">
+            <div class="artwork-layout artwork-layout--nested">
+              <div class="artwork-list artwork-list--chips">
+                <button class="artwork-chip is-active" data-artwork="studio54">Studio 54</button>
+                <button class="artwork-chip" data-artwork="night-fever-club">Night Fever</button>
+                <button class="artwork-chip" data-artwork="grace-jones">Grace Jones</button>
+                <button class="artwork-chip" data-artwork="mugler-runway">Thierry Mugler runway</button>
+              </div>
+
+              <div class="artwork-detail">
+                <article class="artwork-card is-active" data-artwork-card="studio54">
+                  <p class="eyebrow">人工的美｜展品 1</p>
+                  <h3>Studio 54 interior / disco ball archival photographs</h3>
+                  <div class="artwork-media">
+                    <a class="artwork-media__link" href="https://www.brooklynmuseum.org/exhibitions/studio_54" target="_blank" rel="noreferrer">
+                      <div class="artwork-media__poster artwork-media__poster--document">
+                        <span class="artwork-media__badge">Archive</span>
+                      </div>
+                    </a>
+                  </div>
+                  <p>这是“人工的美”最直接的入口：镜面球、反光表面和人造光共同制造出夜店作为视觉机器的第一层魅力。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 Brooklyn Museum 机构展览页：</strong><a href="https://www.brooklynmuseum.org/exhibitions/studio_54" target="_blank" rel="noreferrer">Studio 54: Night Magic</a></p>
+                    <p><strong>来自 NYPL Digital Collections 档案入口：</strong><a href="https://digitalcollections.nypl.org/search/index?keywords=Studio%2054" target="_blank" rel="noreferrer">Studio 54 archive search</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="night-fever-club">
+                  <p class="eyebrow">人工的美｜展品 2</p>
+                  <h3>Night Fever: Designing Club Culture 1960–Today</h3>
+                  <div class="artwork-media">
+                    <a class="artwork-media__link" href="https://www.design-museum.de/en/exhibitions/detailpages/night-fever-designing-club-culture-1960-today.html" target="_blank" rel="noreferrer">
+                      <div class="artwork-media__poster artwork-media__poster--document">
+                        <span class="artwork-media__badge">Exhibition</span>
+                      </div>
+                    </a>
+                  </div>
+                  <p>这件展览本身证明：club design 已经作为设计史的一部分被书写，人工之美不只是风格，而是一整套被设计出来的系统。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 Vitra Design Museum：</strong><a href="https://www.design-museum.de/en/exhibitions/detailpages/night-fever-designing-club-culture-1960-today.html" target="_blank" rel="noreferrer">Night Fever: Designing Club Culture 1960–Today</a></p>
+                    <p><strong>展览总览：</strong><a href="https://www.design-museum.de/en/exhibitions/detailpages/night-fever-designing-club-culture-1960-today.html" target="_blank" rel="noreferrer">Exhibition overview</a></p>
+                  </div>
+                </article>
+
+          <article class="artwork-card" data-artwork-card="grace-jones">
+            <p class="eyebrow">人工的美｜展品 3</p>
+            <h3>Grace Jones, Pull Up to the Bumper</h3>
+            <div class="artwork-media">
+              <div class="artwork-video-embed">
+                <iframe
+                  src="https://www.youtube.com/embed/Tc1IphRx1pk"
+                  title="Grace Jones Pull Up to the Bumper"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+                  <p>Grace Jones 让身体、镜面感、妆容与造型共同变成一个冷艳发光体，是夜店人工之美的经典样本。</p>
+                  <div class="resource-list">
+                    <p><strong>影像资源：</strong><a href="https://www.youtube.com/watch?v=Tc1IphRx1pk" target="_blank" rel="noreferrer">Official video</a></p>
+                    <p><strong>来自 V&amp;A 补充资料：</strong><a href="https://www.vam.ac.uk/exhibitions/club-to-catwalk-london-fashion-in-the-1980s" target="_blank" rel="noreferrer">Club to Catwalk</a></p>
+                    <p><strong>来自 Grace Jones official site：</strong><a href="https://www.gracejones.com/" target="_blank" rel="noreferrer">Grace Jones</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="mugler-runway">
+                  <p class="eyebrow">人工的美｜展品 4</p>
+                  <h3>Thierry Mugler runway / fashion spectacle</h3>
+                  <div class="artwork-media">
+                    <a class="artwork-media__link" href="https://www.brooklynmuseum.org/exhibitions/thierry_mugler" target="_blank" rel="noreferrer">
+                      <div class="artwork-media__poster artwork-media__poster--document">
+                        <span class="artwork-media__badge">Exhibition</span>
+                      </div>
+                    </a>
+                  </div>
+                  <p>在 Mugler 的秀场里，金属、亮面、夸张轮廓与舞台表面被推到极致，是人工之美向时尚系统延展的关键证据。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 Brooklyn Museum 机构页：</strong><a href="https://www.brooklynmuseum.org/exhibitions/thierry_mugler" target="_blank" rel="noreferrer">Thierry Mugler: Couturissime</a></p>
+                    <p><strong>来自 Mugler official：</strong><a href="https://www.mugler.com/" target="_blank" rel="noreferrer">Mugler</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="subzone-panel" data-subzone-panel="collective">
+            <div class="artwork-layout artwork-layout--nested">
+              <div class="artwork-list artwork-list--chips">
+                <button class="artwork-chip is-active" data-artwork="motley-nightlife">Nightlife</button>
+                <button class="artwork-chip" data-artwork="fiorucci-hardcore">Fiorucci Made Me Hardcore</button>
+                <button class="artwork-chip" data-artwork="ragga-dancer">ragga dancer, Kingston</button>
+                <button class="artwork-chip" data-artwork="outside-planet">outside Planet, view</button>
+                <button class="artwork-chip" data-artwork="buzz-club">The Buzz Club / Mystery World</button>
+              </div>
+
+              <div class="artwork-detail">
+                <article class="artwork-card is-active" data-artwork-card="motley-nightlife">
+                  <p class="eyebrow">群体的美｜展品 1</p>
+                  <h3>Archibald Motley, Nightlife</h3>
+                  <div class="artwork-media">
+                    <a class="artwork-media__link" href="https://www.artic.edu/artworks/117266/nightlife" target="_blank" rel="noreferrer">
+                      <div class="artwork-media__poster artwork-media__poster--document">
+                        <span class="artwork-media__badge">Collection</span>
+                      </div>
+                    </a>
+                  </div>
+                  <p>这件作品让夜生活中的密度、节奏、跳舞人群和都市夜晚的集体活力变得可见，是“群体之美”的重要前史。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 Art Institute of Chicago 馆藏页：</strong><a href="https://www.artic.edu/artworks/117266/nightlife" target="_blank" rel="noreferrer">Nightlife</a></p>
+                    <p><strong>来自 Art Institute archive / essay：</strong><a href="https://archive.artic.edu/casewine/artwork/117266" target="_blank" rel="noreferrer">Artwork essay / archive</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="fiorucci-hardcore">
+                  <p class="eyebrow">群体的美｜展品 2</p>
+                  <h3>Mark Leckey, Fiorucci Made Me Hardcore</h3>
+                  <div class="artwork-media">
+                    <a class="artwork-media__link" href="https://www.tate.org.uk/art/artworks/leckey-fiorucci-made-me-hardcore-t11817" target="_blank" rel="noreferrer">
+                      <div class="artwork-media__poster">
+                        <span class="artwork-media__badge">Video</span>
+                        <span class="artwork-media__play">▶</span>
+                      </div>
+                    </a>
+                  </div>
+                  <p>这件作品把舞池中的人群、节拍和历史记忆缠在一起，是“舞池共同体”最有力的影像之一。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 Tate 馆藏页：</strong><a href="https://www.tate.org.uk/art/artworks/leckey-fiorucci-made-me-hardcore-t11817" target="_blank" rel="noreferrer">Fiorucci Made Me Hardcore</a></p>
+                    <p><strong>影像入口：</strong><a href="https://www.tate.org.uk/art/artworks/leckey-fiorucci-made-me-hardcore-t11817" target="_blank" rel="noreferrer">Tate work page</a></p>
+                    <p><strong>来自 Tate artist page：</strong><a href="https://www.tate.org.uk/art/artists/mark-leckey-23182" target="_blank" rel="noreferrer">Mark Leckey</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="ragga-dancer">
+                  <p class="eyebrow">群体的美｜展品 3</p>
+                  <h3>Wolfgang Tillmans, ragga dancer, Kingston</h3>
+                  <div class="artwork-media">
+                    <a class="artwork-media__link" href="https://www.moma.org/collection/works/216980" target="_blank" rel="noreferrer">
+                      <div class="artwork-media__poster artwork-media__poster--document">
+                        <span class="artwork-media__badge">Collection</span>
+                      </div>
+                    </a>
+                  </div>
+                  <p>这件摄影把音乐、汗水与身体热度的同步感抓得很直接，是舞池中“集体节奏”的一个瞬间切片。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 MoMA 馆藏页：</strong><a href="https://www.moma.org/collection/works/216980" target="_blank" rel="noreferrer">ragga dancer, Kingston</a></p>
+                    <p><strong>来自 MoMA artist page：</strong><a href="https://www.moma.org/artists/5928" target="_blank" rel="noreferrer">Wolfgang Tillmans</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="outside-planet">
+                  <p class="eyebrow">群体的美｜展品 4</p>
+                  <h3>Wolfgang Tillmans, outside Planet, view</h3>
+                  <div class="artwork-media">
+                    <a class="artwork-media__link" href="https://www.moma.org/collection/works/164452" target="_blank" rel="noreferrer">
+                      <div class="artwork-media__poster artwork-media__poster--document">
+                        <span class="artwork-media__badge">Collection</span>
+                      </div>
+                    </a>
+                  </div>
+                  <p>它把 club culture 的群体感从舞池中心扩展到外缘，呈现一种松弛而真实的共同体气息。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 MoMA 馆藏页：</strong><a href="https://www.moma.org/collection/works/164452" target="_blank" rel="noreferrer">outside Planet, view</a></p>
+                    <p><strong>来自 MoMA artist page：</strong><a href="https://www.moma.org/artists/5928" target="_blank" rel="noreferrer">Wolfgang Tillmans</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="buzz-club">
+                  <p class="eyebrow">群体的美｜补充展品</p>
+                  <h3>The Buzz Club, Liverpool / Mystery World, Zaandam</h3>
+                  <div class="artwork-media">
+                    <div class="artwork-media__poster artwork-media__poster--document">
+                      <span class="artwork-media__badge">Supplement</span>
+                    </div>
+                  </div>
+                  <p>Rineke Dijkstra 的双频影像装置让“站在舞池中的人”成为观看对象，适合作为群体之美的小节补充展品。</p>
+                  <div class="resource-list">
+                    <p><strong>机构收藏语境：</strong><a href="https://www.sfmoma.org/artist/Rineke_Dijkstra/" target="_blank" rel="noreferrer">SFMOMA: Rineke Dijkstra</a></p>
+                    <p><strong>补充机构语境：</strong><a href="https://www.macba.cat/en/art-artists/artists/dijkstra-rineke" target="_blank" rel="noreferrer">MACBA: Rineke Dijkstra</a></p>
+                    <p><strong>画廊资料：</strong><a href="https://www.mariangoodman.com/artists/40-rineke-dijkstra/" target="_blank" rel="noreferrer">Marian Goodman: Rineke Dijkstra</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="subzone-panel" data-subzone-panel="ambiguous">
+            <div class="artwork-layout artwork-layout--nested">
+              <div class="artwork-list artwork-list--chips">
+                <button class="artwork-chip is-active" data-artwork="ballad">The Ballad of Sexual Dependency</button>
+                <button class="artwork-chip" data-artwork="moriyama">Shinjuku nightlife photographs</button>
+                <button class="artwork-chip" data-artwork="street-berlin">Street, Berlin</button>
+                <button class="artwork-chip" data-artwork="moulin-rouge">Moulin Rouge: La Goulue</button>
+                <button class="artwork-chip" data-artwork="cafe-lehmitz">Café Lehmitz</button>
+              </div>
+
+              <div class="artwork-detail">
+                <article class="artwork-card is-active" data-artwork-card="ballad">
+                  <p class="eyebrow">暧昧的美｜展品 1</p>
+                  <h3>Nan Goldin, The Ballad of Sexual Dependency</h3>
+                  <div class="artwork-media">
+                    <a class="artwork-media__link" href="https://www.moma.org/collection/works/93097" target="_blank" rel="noreferrer">
+                      <div class="artwork-media__poster artwork-media__poster--document">
+                        <span class="artwork-media__badge">Collection</span>
+                      </div>
+                    </a>
+                  </div>
+                  <p>这件作品抓住了夜晚后半段的亲密、疲惫与欲望，是“凌晨感”最强的作品之一。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 MoMA 馆藏页：</strong><a href="https://www.moma.org/collection/works/93097" target="_blank" rel="noreferrer">The Ballad of Sexual Dependency</a></p>
+                    <p><strong>来自 MoMA artist page：</strong><a href="https://www.moma.org/artists/2224" target="_blank" rel="noreferrer">Nan Goldin</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="moriyama">
+                  <p class="eyebrow">暧昧的美｜展品 2</p>
+                  <h3>Daidō Moriyama, Shinjuku nightlife photographs</h3>
+                  <div class="artwork-media">
+                    <a class="artwork-media__link" href="https://www.moriyamadaido.com/" target="_blank" rel="noreferrer">
+                      <div class="artwork-media__poster artwork-media__poster--document">
+                        <span class="artwork-media__badge">Series</span>
+                      </div>
+                    </a>
+                  </div>
+                  <p>Moriyama 的夜间摄影通过颗粒、模糊与街头感，把夜的暧昧、欲望与不稳定状态可视化。</p>
+                  <div class="resource-list">
+                    <p><strong>来自艺术家/机构入口：</strong><a href="https://www.moriyamadaido.com/" target="_blank" rel="noreferrer">Daido Moriyama Photo Foundation</a></p>
+                    <p><strong>来自 The Photographers’ Gallery：</strong><a href="https://thephotographersgallery.org.uk/whats-on/daido-moriyama-pretty-woman" target="_blank" rel="noreferrer">Daido Moriyama</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="street-berlin">
+                  <p class="eyebrow">暧昧的美｜展品 3</p>
+                  <h3>Ernst Ludwig Kirchner, Street, Berlin</h3>
+                  <div class="artwork-media">
+                    <a class="artwork-media__link" href="https://www.moma.org/audio/playlist/256/3305" target="_blank" rel="noreferrer">
+                      <div class="artwork-media__poster artwork-media__poster--document">
+                        <span class="artwork-media__badge">Context</span>
+                      </div>
+                    </a>
+                  </div>
+                  <p>它为现代夜生活的魅惑与疏离提供了更早的都市前史，是“暧昧之美”的历史起点之一。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 MoMA audio guide entry：</strong><a href="https://www.moma.org/audio/playlist/256/3305" target="_blank" rel="noreferrer">Street, Berlin</a></p>
+                    <p><strong>来自 Neue Galerie / German Expressionism：</strong><a href="https://www.neuegalerie.org/expressionism" target="_blank" rel="noreferrer">German Expressionism context</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="moulin-rouge">
+                  <p class="eyebrow">暧昧的美｜展品 4</p>
+                  <h3>Henri de Toulouse-Lautrec, Moulin Rouge: La Goulue</h3>
+                  <div class="artwork-media">
+                    <a class="artwork-media__link" href="https://www.metmuseum.org/art/collection/search/333990" target="_blank" rel="noreferrer">
+                      <div class="artwork-media__poster artwork-media__poster--document">
+                        <span class="artwork-media__badge">Collection</span>
+                      </div>
+                    </a>
+                  </div>
+                  <p>作为更早的夜生活图像，它让舞厅、明星、欲望与观看机制被清楚地前置出来。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 The Met 馆藏页：</strong><a href="https://www.metmuseum.org/art/collection/search/333990" target="_blank" rel="noreferrer">Moulin Rouge: La Goulue</a></p>
+                    <p><strong>来自 The Met object page：</strong><a href="https://www.metmuseum.org/art/collection/search/333990" target="_blank" rel="noreferrer">Object page</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="cafe-lehmitz">
+                  <p class="eyebrow">暧昧的美｜补充展品</p>
+                  <h3>Café Lehmitz</h3>
+                  <div class="artwork-media">
+                    <div class="artwork-media__poster artwork-media__poster--document">
+                      <span class="artwork-media__badge">Supplement</span>
+                    </div>
+                  </div>
+                  <p>这一系列把酒吧、深夜、边缘人群与暧昧情绪捆在一起，是夜间亲密与灰区气氛的重要补充。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 Anders Petersen 资料入口：</strong><a href="https://www.anderspetersen.se/" target="_blank" rel="noreferrer">Anders Petersen official</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="subzone-panel" data-subzone-panel="performative">
+            <div class="artwork-layout artwork-layout--nested">
+              <div class="artwork-list artwork-list--chips">
+                <button class="artwork-chip is-active" data-artwork="paris-burning">Paris Is Burning</button>
+                <button class="artwork-chip" data-artwork="madonna-vogue">Madonna, Vogue</button>
+                <button class="artwork-chip" data-artwork="knot">Rashaad Newsome, KNOT</button>
+                <button class="artwork-chip" data-artwork="bowery">Leigh Bowery</button>
+              </div>
+
+              <div class="artwork-detail">
+                <article class="artwork-card is-active" data-artwork-card="paris-burning">
+                  <p class="eyebrow">表演化的美｜展品 1</p>
+                  <h3>Paris Is Burning</h3>
+                  <div class="artwork-media">
+                    <div class="artwork-video-embed">
+                      <iframe
+                        src="https://www.youtube.com/embed/o47CwiJLpes"
+                        title="Paris Is Burning trailer"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p>这件作品几乎是夜店“表演化身体”的核心文献之一，把 ballroom、姿态与身份扮演都直接放到台前。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 Janus Films：</strong><a href="https://www.janusfilms.com/films/1913" target="_blank" rel="noreferrer">Paris Is Burning</a></p>
+                    <p><strong>预告：</strong><a href="https://www.youtube.com/watch?v=o47CwiJLpes" target="_blank" rel="noreferrer">Official trailer</a></p>
+                    <p><strong>来自 Janus synopsis：</strong><a href="https://www.janusfilms.com/films/1913" target="_blank" rel="noreferrer">Film notes / synopsis</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="madonna-vogue">
+                  <p class="eyebrow">表演化的美｜展品 2</p>
+                  <h3>Madonna, Vogue</h3>
+                  <div class="artwork-media">
+                    <div class="artwork-video-embed">
+                      <iframe
+                        src="https://www.youtube.com/embed/GuJQSAiODqI"
+                        title="Madonna Vogue"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p>它把 ballroom 姿态、时装化身体与流行文化中的夜店表演性推向主流视觉世界。</p>
+                  <div class="resource-list">
+                    <p><strong>影像资源：</strong><a href="https://www.youtube.com/watch?v=GuJQSAiODqI" target="_blank" rel="noreferrer">Official video</a></p>
+                    <p><strong>来自 Madonna official：</strong><a href="https://www.madonna.com/" target="_blank" rel="noreferrer">Madonna official</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="knot">
+                  <p class="eyebrow">表演化的美｜展品 3</p>
+                  <h3>Rashaad Newsome, KNOT</h3>
+                  <div class="artwork-media">
+                    <div class="artwork-video-embed">
+                      <iframe
+                        src="https://rashaadnewsome.com/video/knot/"
+                        title="Rashaad Newsome KNOT"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                      ></iframe>
+                    </div>
+                  </div>
+                  <p>这件作品把 ballroom、装饰、姿态和当代数字奢华语言缠在一起，是非常适合网站呈现的一件作品。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 Brooklyn Museum object page：</strong><a href="https://www.brooklynmuseum.org/objects/215551" target="_blank" rel="noreferrer">KNOT</a></p>
+                    <p><strong>影像资源：</strong><a href="https://rashaadnewsome.com/video/knot/" target="_blank" rel="noreferrer">artist video page</a></p>
+                    <p><strong>来自 Rashaad Newsome official site：</strong><a href="https://rashaadnewsome.com/" target="_blank" rel="noreferrer">Rashaad Newsome</a></p>
+                  </div>
+                </article>
+
+                <article class="artwork-card" data-artwork-card="bowery">
+                  <p class="eyebrow">表演化的美｜展品 4</p>
+                  <h3>Leigh Bowery</h3>
+                  <div class="artwork-media">
+                    <a class="artwork-media__link" href="https://www.tate.org.uk/whats-on/tate-modern/leigh-bowery" target="_blank" rel="noreferrer">
+                      <div class="artwork-media__poster artwork-media__poster--document">
+                        <span class="artwork-media__badge">Exhibition</span>
+                      </div>
+                    </a>
+                  </div>
+                  <p>Bowery 让夸张身体、造型表演与性别扮演在夜生活空间中达到极端，是表演化之美的关键人物。</p>
+                  <div class="resource-list">
+                    <p><strong>来自 Tate Modern exhibition page：</strong><a href="https://www.tate.org.uk/whats-on/tate-modern/leigh-bowery" target="_blank" rel="noreferrer">Leigh Bowery</a></p>
+                    <p><strong>来自 Tate collection 补充资料：</strong><a href="https://www.tate.org.uk/art/artworks/freud-leigh-bowery-t06834" target="_blank" rel="noreferrer">Lucian Freud, Leigh Bowery</a></p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="detail-panel" id="afterlife-panel" aria-hidden="true">
+      <button class="detail-panel__close" type="button" data-close-panel>&times;</button>
+      <div class="detail-panel__header">
+        <p class="eyebrow">展区 4｜Afterlife / 当代余波</p>
+        <h2 class="detail-panel__title">这些机制并没有结束，而是在当代继续扩散</h2>
+        <p class="detail-panel__text">
+          这一展区关注的是：从包豪斯和经典俱乐部时代出发，身体、空间、灯光与共同体的设计机制如何继续渗透进时装、品牌空间、沉浸式体验和当代表演文化。
+        </p>
+      </div>
+
+      <div class="artwork-layout">
+        <div class="artwork-list">
+          <button class="artwork-strip artwork-strip--afterlife is-active" data-artwork="parangoles">
+            <span class="artwork-strip__index">01</span>
+            <span class="artwork-strip__body">
+              <strong>Parangolés</strong>
+              <em>Hélio Oiticica</em>
+            </span>
+          </button>
+          <button class="artwork-strip artwork-strip--afterlife" data-artwork="night-fever">
+            <span class="artwork-strip__index">02</span>
+            <span class="artwork-strip__body">
+              <strong>Night Fever</strong>
+              <em>Vitra Design Museum</em>
+            </span>
+          </button>
+          <button class="artwork-strip artwork-strip--afterlife" data-artwork="club-to-catwalk">
+            <span class="artwork-strip__index">03</span>
+            <span class="artwork-strip__body">
+              <strong>Club to Catwalk</strong>
+              <em>V&amp;A</em>
+            </span>
+          </button>
+          <button class="artwork-strip artwork-strip--afterlife" data-artwork="bowery-newsome-ballroom">
+            <span class="artwork-strip__index">04</span>
+            <span class="artwork-strip__body">
+              <strong>Bowery / Newsome / Ballroom legacy</strong>
+              <em>Extended lineage</em>
+            </span>
+          </button>
+        </div>
+
+        <div class="artwork-detail">
+          <article class="artwork-card artwork-card--afterlife is-active" data-artwork-card="parangoles">
+            <p class="eyebrow">展品 1</p>
+            <h3>Hélio Oiticica, Parangolés</h3>
+            <div class="artwork-media">
+              <a class="artwork-media__link" href="https://www.tate.org.uk/research/publications/performance-at-tate/case-studies/helio-oiticica" target="_blank" rel="noreferrer">
+                <div class="artwork-media__poster artwork-media__poster--document">
+                  <span class="artwork-media__badge">Case Study</span>
+                </div>
+              </a>
+            </div>
+            <p>
+              Oiticica 把“穿戴、运动与观看”重新缝在一起，是从包豪斯戏剧/派对过渡到当代表演性空间的重要前史。
+            </p>
+            <div class="resource-list">
+              <p><strong>来自 Tate case study：</strong><a href="https://www.tate.org.uk/research/publications/performance-at-tate/case-studies/helio-oiticica" target="_blank" rel="noreferrer">Hélio Oiticica, Parangolés</a></p>
+              <p><strong>来自同页研究入口：</strong><a href="https://www.tate.org.uk/research/publications/performance-at-tate/case-studies/helio-oiticica" target="_blank" rel="noreferrer">Performance at Tate research entry</a></p>
+            </div>
+          </article>
+
+          <article class="artwork-card artwork-card--afterlife" data-artwork-card="night-fever">
+            <p class="eyebrow">展品 2</p>
+            <h3>Night Fever: Designing Club Culture 1960–Today</h3>
+            <div class="artwork-media">
+              <a class="artwork-media__link" href="https://www.design-museum.de/en/exhibitions/detailpages/night-fever-designing-club-culture-1960-today.html" target="_blank" rel="noreferrer">
+                <div class="artwork-media__poster artwork-media__poster--document">
+                  <span class="artwork-media__badge">Exhibition</span>
+                </div>
+              </a>
+            </div>
+            <p>
+              这件展览本身就是一个重要证据：它说明 club culture 已经进入设计史和展览史的叙述框架。
+            </p>
+            <div class="resource-list">
+              <p><strong>来自 Vitra Design Museum：</strong><a href="https://www.design-museum.de/en/exhibitions/detailpages/night-fever-designing-club-culture-1960-today.html" target="_blank" rel="noreferrer">Night Fever: Designing Club Culture 1960–Today</a></p>
+              <p><strong>展览总览：</strong><a href="https://www.design-museum.de/en/exhibitions/detailpages/night-fever-designing-club-culture-1960-today.html" target="_blank" rel="noreferrer">Exhibition overview</a></p>
+            </div>
+          </article>
+
+          <article class="artwork-card artwork-card--afterlife" data-artwork-card="club-to-catwalk">
+            <p class="eyebrow">展品 3</p>
+            <h3>Club to Catwalk: London Fashion in the 1980s</h3>
+            <div class="artwork-media">
+              <a class="artwork-media__link" href="https://www.vam.ac.uk/exhibitions/club-to-catwalk-london-fashion-in-the-1980s" target="_blank" rel="noreferrer">
+                <div class="artwork-media__poster artwork-media__poster--document">
+                  <span class="artwork-media__badge">Exhibition</span>
+                </div>
+              </a>
+            </div>
+            <p>
+              这一展览说明夜店机制如何被直接吸收入时尚系统：造型、俱乐部、身体、夜生活都成为同一文化回路。
+            </p>
+            <div class="resource-list">
+              <p><strong>来自 V&amp;A 机构页：</strong><a href="https://www.vam.ac.uk/exhibitions/club-to-catwalk-london-fashion-in-the-1980s" target="_blank" rel="noreferrer">Club to Catwalk</a></p>
+              <p><strong>来自 V&amp;A exhibition overview：</strong><a href="https://www.vam.ac.uk/exhibitions/club-to-catwalk-london-fashion-in-the-1980s" target="_blank" rel="noreferrer">Exhibition overview</a></p>
+            </div>
+          </article>
+
+          <article class="artwork-card artwork-card--afterlife" data-artwork-card="bowery-newsome-ballroom">
+            <p class="eyebrow">展品 4</p>
+            <h3>Leigh Bowery / Rashaad Newsome / Ballroom legacy</h3>
+            <div class="artwork-media">
+              <div class="artwork-media__poster artwork-media__poster--document">
+                <span class="artwork-media__badge">Cross-list</span>
+              </div>
+            </div>
+            <p>
+              这一节把前面展区中的 Bowery、Newsome 和 ballroom 文化重新收束成一条延续线，强调这些机制如何在当代表演文化中持续发酵。
+            </p>
+            <div class="resource-list">
+              <p><strong>来自 Tate Modern exhibition page：</strong><a href="https://www.tate.org.uk/whats-on/tate-modern/leigh-bowery" target="_blank" rel="noreferrer">Leigh Bowery</a></p>
+              <p><strong>来自 Brooklyn Museum object page：</strong><a href="https://www.brooklynmuseum.org/objects/215551" target="_blank" rel="noreferrer">Rashaad Newsome, KNOT</a></p>
+              <p><strong>来自 Janus Films / ballroom legacy context：</strong><a href="https://www.janusfilms.com/films/1913" target="_blank" rel="noreferrer">Paris Is Burning</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </aside>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
